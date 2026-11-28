@@ -39,4 +39,9 @@ public class Categoria implements Identificable {
                 "nombreCategoria='" + nombreCategoria + '\'' +
                 '}';
     }
+
+    @Override
+    public int obtenerId() {
+        return idCategoria;
+    }
 }

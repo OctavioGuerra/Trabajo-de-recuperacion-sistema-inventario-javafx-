@@ -79,4 +79,9 @@ public abstract class Producto implements Identificable{
 
     public abstract double calcularValorInventario();
 
+
+    @Override
+    public int obtenerId() {
+        return idProducto;
+    }
 }
