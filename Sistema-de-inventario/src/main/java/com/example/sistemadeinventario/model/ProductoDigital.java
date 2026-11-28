@@ -1,13 +1,13 @@
 package com.example.sistemadeinventario.model;
 
 public class ProductoDigital extends Producto{
-    private String urlProducto;
+    private String formatoArchivo;
     private double tamanoMB;
 
-    public ProductoDigital(Categoria categoria, int idProducto, String nombre, Double precio, int stock, double tamanoMB, String urlProducto) {
+    public ProductoDigital(Categoria categoria, int idProducto, String nombre, Double precio, int stock, double tamanoMB, String formatoArchivo) {
         super(categoria, idProducto, nombre, precio, stock);
         this.tamanoMB = tamanoMB;
-        this.urlProducto = urlProducto;
+        this.formatoArchivo = formatoArchivo;
     }
 
     public double getTamanoMB() {
@@ -22,15 +22,15 @@ public class ProductoDigital extends Producto{
         }
     }
 
-    public String getUrlProducto() {
-        return urlProducto;
+    public String getFormatoArchivo() {
+        return formatoArchivo;
     }
 
-    public void setUrlProducto(String urlProducto) {
-        if(urlProducto.isBlank()|| urlProducto==null){
-            throw new IllegalArgumentException("Error, la Url del producto no puede ser nula o vacia");
+    public void setFormatoArchivo(String formatoArchivo) {
+        if(formatoArchivo.isBlank()|| formatoArchivo ==null){
+            throw new IllegalArgumentException("Error, el formato del archivo del producto no puede ser nulo o vacio");
         }else{
-            this.urlProducto = urlProducto;
+            this.formatoArchivo = formatoArchivo;
         }
     }
 
