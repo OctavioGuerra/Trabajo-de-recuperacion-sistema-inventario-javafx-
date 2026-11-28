@@ -1,6 +1,6 @@
 package com.example.sistemadeinventario.model;
 
-public class Categoria {
+public class Categoria implements Identificable {
     private int idCategoria;
     private String nombreCategoria;
 
