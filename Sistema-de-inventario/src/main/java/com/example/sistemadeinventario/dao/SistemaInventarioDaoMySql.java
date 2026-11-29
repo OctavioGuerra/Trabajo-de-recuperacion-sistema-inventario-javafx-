@@ -80,9 +80,9 @@ public class SistemaInventarioDaoMySql implements SistemaInventarioDAO{
     @Override
     public List<Producto> listarProducto() throws SQLException {
         List<Producto> lista = new ArrayList<>();
-        String sql = "SELECT p.id_producto, p.nombre, p.precio, p.stock, p.tipo," +//esta
-                    "c.id_categoria, c.nombre AS nombre_categoria, c.descripcion" +//
-                    "FROM producto p INNER JOIN categoria c ON p.id_categoria = c.id_categoria";
+        String sql = "SELECT p.id_producto, p.nombre, p.precio, p.stock, p.tipo," +//esta es para seleccionar el producto
+                    "c.id_categoria, c.nombre AS nombre_categoria, c.descripcion" +//esta es para seleccionar la caracteristica
+                    "FROM producto p INNER JOIN categoria c ON p.id_categoria = c.id_categoria";//DESDE producto (p) SE UNIRA A categoria (c)
         try(Connection connection = ConexionMySql.getConexion();
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             ResultSet resultSet = preparedStatement.executeQuery()){
