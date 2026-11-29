@@ -3,10 +3,12 @@ package com.example.sistemadeinventario.model;
 public class Categoria implements Identificable {
     private int idCategoria;
     private String nombreCategoria;
+    private String descripcion;
 
-    public Categoria(int idCategoria, String nombreCategoria) {
+    public Categoria(int idCategoria, String nombreCategoria, String descripcion) {
         this.idCategoria = idCategoria;
         this.nombreCategoria = nombreCategoria;
+        this.descripcion = descripcion;
     }
 
     public int getIdCategoria() {
@@ -30,6 +32,18 @@ public class Categoria implements Identificable {
             throw new IllegalArgumentException("Error, el nombre de la categoria no puede estar vacio ni ser nulo");
         }else {
             this.nombreCategoria = nombreCategoria;
+        }
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        if(descripcion.isBlank() || descripcion ==null) {
+            throw new IllegalArgumentException("Error, la descripcion de la categoria no puede estar vacio ni ser nula");
+        }else{
+            this.descripcion = descripcion;
         }
     }
 
