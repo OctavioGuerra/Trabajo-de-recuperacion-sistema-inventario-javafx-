@@ -49,9 +49,7 @@ public class Categoria implements Identificable {
 
     @Override
     public String toString() {
-        return "Categoria{" +
-                "nombreCategoria='" + nombreCategoria + '\'' +
-                '}';
+        return nombreCategoria ;
     }
 
     @Override
