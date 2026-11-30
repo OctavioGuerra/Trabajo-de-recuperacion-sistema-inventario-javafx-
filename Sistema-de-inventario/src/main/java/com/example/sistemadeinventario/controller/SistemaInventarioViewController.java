@@ -22,23 +22,53 @@ import java.util.Optional;
 
 public class SistemaInventarioViewController {
 
-    @FXML private TextField txtBuscar;
-    @FXML private ComboBox<Categoria> comboFiltrarCategoria;
+    @FXML
+    private TextField txtBuscar;
+    @FXML
+    private ComboBox<Categoria> comboFiltrarCategoria;
+    @FXML
+    private TableView<Producto> tablaProductos;
+    @FXML
+    private TableColumn<Producto, Integer> colId;
+    @FXML
+    private TableColumn<Producto, String> colNombre;
+    @FXML
+    private TableColumn<Producto, Double> colPrecio;
+    @FXML
+    private TableColumn<Producto, Integer> colStock;
+    @FXML
+    private TableColumn<Producto, String> colTipo;
+    @FXML
+    private TableColumn<Producto, String> colCategoria;
 
-    @FXML private TableView<Producto> tablaProductos;
-    @FXML private TableColumn<Producto, Integer> colId;
-    @FXML private TableColumn<Producto, String> colNombre;
-    @FXML private TableColumn<Producto, Double> colPrecio;
-    @FXML private TableColumn<Producto, Integer> colStock;
-    @FXML private TableColumn<Producto, String> colTipo;
-    @FXML private TableColumn<Producto, String> colCategoria;
 
-    @FXML private TextField txtIdProducto;
-    @FXML private TextField txtNombreProducto;
-    @FXML private ComboBox<Categoria> comboCategoria;
-    @FXML private ComboBox<String> comboTipo;
-    @FXML private TextField txtPrecioProducto;
-    @FXML private TextField txtStockProducto;
+    /* === INICIO EXTRAS FISICO/DIGITAL
+    @FXML private TableColumn<Producto, String> colPeso;
+    @FXML private TableColumn<Producto, String> colPasillo;
+    @FXML private TableColumn<Producto, String> colTamanoMB;
+    @FXML private TableColumn<Producto, String> colFormato;
+    @FXML
+    private TextField txtPeso;
+    @FXML
+    private TextField txtPasillo;
+    @FXML
+    private TextField txtTamanoMB;
+    @FXML
+    private TextField txtFormato;
+    FIN EXTRAS FISICO/DIGITAL === */
+
+    @FXML
+    private TextField txtIdProducto;
+    @FXML
+    private TextField txtNombreProducto;
+    @FXML
+    private ComboBox<Categoria> comboCategoria;
+    @FXML
+    private ComboBox<String> comboTipo;
+    @FXML
+    private TextField txtPrecioProducto;
+    @FXML
+    private TextField txtStockProducto;
 
     private final ServiceSistemaInventario servicio = new ServiceSistemaInventario();
     private final ObservableList<Producto> listaProductos = FXCollections.observableArrayList();
@@ -50,6 +80,11 @@ public class SistemaInventarioViewController {
         configurarTabla();
         comboTipo.setItems(FXCollections.observableArrayList("Fisico", "Digital"));
         comboTipo.getSelectionModel().selectFirst();
+
+        /* === INICIO EXTRAS FISICO/DIGITAL
+        configurarCamposPorTipo();
+        comboTipo.valueProperty().addListener((obs, viejo, nuevo) -> configurarCamposPorTipo());
+        FIN EXTRAS FISICO/DIGITAL === */
 
         cargarCategorias();
         cargarProductos();
@@ -64,6 +99,33 @@ public class SistemaInventarioViewController {
         colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
         colTipo.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().obtenerTipo()));
         colCategoria.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getCategoria().getNombreCategoria()));
+
+        /* === INICIO EXTRAS FISICO/DIGITAL
+        colPeso.setCellValueFactory(cellData -> {
+            if (cellData.getValue() instanceof ProductoFisico pf) {
+                return new SimpleStringProperty(String.valueOf(pf.getPeso()));
+            }
+            return new SimpleStringProperty("-");
+        });
+        colPasillo.setCellValueFactory(cellData -> {
+            if (cellData.getValue() instanceof ProductoFisico pf) {
+                return new SimpleStringProperty(String.valueOf(pf.getUbicacionPasillo()));
+            }
+            return new SimpleStringProperty("-");
+        });
+        colTamanoMB.setCellValueFactory(cellData -> {
+            if (cellData.getValue() instanceof ProductoDigital pd) {
+                return new SimpleStringProperty(String.valueOf(pd.getTamanoMB()));
+            }
+            return new SimpleStringProperty("-");
+        });
+        colFormato.setCellValueFactory(cellData -> {
+            if (cellData.getValue() instanceof ProductoDigital pd) {
+                return new SimpleStringProperty(pd.getFormatoArchivo());
+            }
+            return new SimpleStringProperty("-");
+        });
+        FIN EXTRAS FISICO/DIGITAL === */
 
         tablaProductos.setItems(listaProductos);
     }
@@ -101,6 +163,21 @@ public class SistemaInventarioViewController {
                 txtStockProducto.setText(String.valueOf(nuevaSeleccion.getStock()));
                 comboTipo.setValue(nuevaSeleccion.obtenerTipo());
                 comboCategoria.setValue(nuevaSeleccion.getCategoria());
+
+                /* === INICIO EXTRAS FISICO/DIGITAL
+            if (nuevaSeleccion instanceof ProductoFisico pf) {
+                txtPeso.setText(String.valueOf(pf.getPeso()));
+                txtPasillo.setText(String.valueOf(pf.getUbicacionPasillo()));
+                txtTamanoMB.clear();
+                txtFormato.clear();
+            }else if (nuevaSeleccion instanceof ProductoDigital pd) {
+                txtTamanoMB.setText(String.valueOf(pd.getTamanoMB()));
+                txtFormato.setText(pd.getFormatoArchivo());
+                txtPeso.clear();
+                txtPasillo.clear();
+            }
+                FIN EXTRAS FISICO/DIGITAL === */
+
             }
         });
     }
@@ -196,6 +273,14 @@ public class SistemaInventarioViewController {
         comboTipo.getSelectionModel().selectFirst();
         productoSeleccionado = null;
         tablaProductos.getSelectionModel().clearSelection();
+
+        /* === INICIO EXTRAS FISICO/DIGITAL
+        txtPeso.clear();
+        txtPasillo.clear();
+        txtTamanoMB.clear();
+        txtFormato.clear();
+        FIN EXTRAS FISICO/DIGITAL === */
+
     }
 
     @FXML
@@ -237,11 +322,40 @@ public class SistemaInventarioViewController {
         Categoria categoria = comboCategoria.getValue();
 
         if ("Fisico".equalsIgnoreCase(tipo)) {
+
+            /* === INICIO EXTRAS FISICO/DIGITAL
+            double peso = Double.parseDouble(txtPeso.getText().trim());
+            int pasillo = Integer.parseInt(txtPasillo.getText().trim());
+            FIN EXTRAS FISICO/DIGITAL === */
+
             return new ProductoFisico(categoria, id, nombre.trim(), precio, stock, 1.0, 1);
         } else {
+
+            /* === INICIO EXTRAS FISICO/DIGITAL
+            double tamanoMB = Double.parseDouble(txtTamanoMB.getText().trim());
+            String formato = txtFormato.getText() == null ? "" : txtFormato.getText().trim();
+            FIN EXTRAS FISICO/DIGITAL === */
+
             return new ProductoDigital(categoria, id, nombre.trim(), precio, stock, 1.0, "N/A");
         }
     }
+    /* === INICIO EXTRAS FISICO/DIGITAL
+    private void configurarCamposPorTipo() {
+        boolean esFisico = "Fisico".equalsIgnoreCase(comboTipo.getValue());
+        txtPeso.setDisable(!esFisico);
+        txtPasillo.setDisable(!esFisico);
+        txtTamanoMB.setDisable(esFisico);
+        txtFormato.setDisable(esFisico);
+        if (esFisico) {
+            txtTamanoMB.clear();
+            txtFormato.clear();
+        } else {
+            txtPeso.clear();
+            txtPasillo.clear();
+        }
+    }
+    FIN EXTRAS FISICO/DIGITAL === */
+
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
         Alert alert = new Alert(tipo);

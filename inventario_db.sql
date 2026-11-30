@@ -18,3 +18,24 @@ CREATE TABLE producto (
                               FOREIGN KEY (id_categoria)
                                   REFERENCES categoria(id_categoria)
 );
+
+
+/* INICIO EXTRAS FISICO/DIGITAL (Ejecutar en SQL solo al activar los campos)
+
+ALTER TABLE producto
+    ADD COLUMN peso DOUBLE NULL,
+    ADD COLUMN ubicacion_pasillo INT NULL,
+    ADD COLUMN tamano_mb DOUBLE NULL,
+    ADD COLUMN formato_archivo VARCHAR(30) NULL;
+
+ FIN EXTRAS FISICO/DIGITAL */
+
+/* PARA BORRAR LOS CAMPOS EXTRA SI ES NECESARIO PARA EL USO
+
+ALTER TABLE producto
+DROP COLUMN peso,
+    DROP COLUMN ubicacion_pasillo,
+    DROP COLUMN tamano_mb,
+    DROP COLUMN formato_archivo;
+
+ */

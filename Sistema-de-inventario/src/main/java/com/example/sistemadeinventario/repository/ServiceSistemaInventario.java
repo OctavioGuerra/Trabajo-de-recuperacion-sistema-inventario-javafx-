@@ -97,5 +97,26 @@ public class ServiceSistemaInventario {
         if(producto.getCategoria() == null){
             throw new IllegalArgumentException("El producto tiene que teenr una categoria valida");
         }
+
+
+        /* === INICIO EXTRAS FISICO/DIGITAL
+        if (producto instanceof com.example.sistemadeinventario.model.ProductoFisico pf) {
+            if (pf.getPeso() <= 0) {
+                throw new IllegalArgumentException("El peso del producto fisico debe ser mayor a cero");
+            }
+            if (pf.getUbicacionPasillo() < 0) {
+                throw new IllegalArgumentException("La ubicacion del pasillo no puede ser negativa");
+            }
+        } else if (producto instanceof com.example.sistemadeinventario.model.ProductoDigital pd) {
+            if (pd.getTamanoMB() <= 0) {
+                throw new IllegalArgumentException("El tamaño en MB debe ser mayor a cero");
+            }
+            if (pd.getFormatoArchivo() == null || pd.getFormatoArchivo().trim().isEmpty()) {
+                throw new IllegalArgumentException("El formato del archivo digital es obligatorio");
+            }
+        }
+        FIN EXTRAS FISICO/DIGITAL === */
+
+
     }
 }
