@@ -1,25 +1,27 @@
 # Trabajo-de-recuperacion-sistema-inventario-javafx-
 ```text
 Trabajo-de-recuperacion-sistema-inventario-javafx-/
-├── inventario_db.sql                  # Script de creación de la base de datos y tablas
-├── README.md                          # Documentación e instrucciones de uso
+├── Diagrama_de_Clases.png             # Diagrama UML de clases del proyecto
+├── Diagrama_Entidad_Relacion.png      # Diagrama ER de la base de datos
+├── inventario_db.sql                  # Script SQL de creación de tablas
+├── README.md                          # Documentación e instrucciones de ejecución
 └── Sistema-de-inventario/             # Proyecto Maven (JavaFX)
     ├── pom.xml                        # Dependencias (JavaFX Controls, FXML, MySQL Connector/J)
     └── src/main/
         ├── java/com/example/sistemadeinventario/
         │   ├── conexion/              # Clase ConexionMySql (gestión centrada de JDBC)
-        │   ├── controller/            # Controladores de las vistas JavaFX(CategoriaView/ProductosView)
-        │   ├── dao/                   # Interfaz DAO e implementación MySQL con PreparedStatement para ambos controller
+        │   ├── controller/            # Controladores de las vistas JavaFX (Productos y Categorías)
+        │   ├── dao/                   # Interfaz DAO e implementación MySQL con PreparedStatement
         │   ├── model/                 # Entidades (Categoria, Producto, ProductoFisico, ProductoDigital, Identificable)
         │   ├── repository/            # Capa de servicio y validaciones (ServiceSistemaInventario)
-        │   ├── HelloApplication.java  # Clase principal JavaFX
-        │   └── Launcher.java          # Punto de entrada alternativo
+        │   ├── HelloApplication.java  # Carga de escena principal JavaFX
+        │   └── Launcher.java          # Punto de entrada principal (método main)
         └── resources/com/example/sistemadeinventario/view/
             ├── Sistema-inventario-view.fxml
             └── Sistema-categoria-view.fxml
 
 //!ANTES DE INICIAR EL PROGRAMA!!!!!
-En la clase "ConeccionMySql" hay un "private final static String URL = "jdbc:mysql://localhost:3306/inventario_db";"
+En la clase "ConexionMySql" hay un "private final static String URL = "jdbc:mysql://localhost:3306/inventario_db";"
 Esta linea de codigo indica la red que se usa para conectar con la base de datos. Durante el paso 2 revise que MySql en XAMPP control
 verifique que su Port(s) sea 3306 si no lo es, sobreescriba ese numero en el apartado de "URL = "jdbc:mysql://localhost:[EL_NUMERO_DE_SU_PORT]/inventario_db"
 -----------------------------------------------------------------------------------------------------------------
@@ -40,7 +42,7 @@ esto dejara su programa bajo normalidad.
 //PARA INICIAR EL PROGRAMA CORRECTAMENTE//
 1#
 //Descargar el panel de control XAMPP Control Panel atraves del enlace adjunto
-https://www.apachefriends.org/es/download.html
+https://www.apachefriends.org/es/download.html O apachefriends.org
 //Descargar la ultima version dispinible 8.3.37 / PHP 8.3.37 para Windows
 //Iniciar el instalador descargando aceptando todos los parametros pedidos
 --------------------------------------------------------------------------
@@ -59,3 +61,4 @@ Apache y MySql (Son los unicos necesarios para este programa)
 ------------------------------------------------------------------------------
 4#
 //Ahora con la tabla inicial creada puede empezar a poblarla con datos usando el "HelloApplication.java" precionando la flecha verde arrida en la ventana
+//Si no funciona por un fallo en el "HelloAplicacion.java" entonces utilice el "Launcher"
