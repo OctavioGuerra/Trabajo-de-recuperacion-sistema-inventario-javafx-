@@ -1,6 +1,5 @@
 package com.example.sistemadeinventario.controller;
 import com.example.sistemadeinventario.model.Categoria;
-import com.example.sistemadeinventario.model.Categoria;
 import com.example.sistemadeinventario.repository.ServiceSistemaInventario;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -67,7 +66,7 @@ public class SistemaCategoriaViewController {
             Categoria nueva = new Categoria(0, txtNombre.getText(), txtDescripcion.getText());
             servicio.registrarCategoria(nueva);
             cargarCategorias();
-            limpiarFormulario();
+            btnlimpiarOnAction();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Exito", "Categoria agregada correctamente");
         }catch (IllegalArgumentException E){
             mostrarAlerta(Alert.AlertType.INFORMATION, "Validacion", E.getMessage());
@@ -87,7 +86,7 @@ public class SistemaCategoriaViewController {
             categoriaSeleccionada.setDescripcion(txtDescripcion.getText());
             servicio.modificarCategoria(categoriaSeleccionada);
             cargarCategorias();
-            limpiarFormulario();
+            btnlimpiarOnAction();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Exito", "Categoria modificada");
         }catch (IllegalArgumentException E){
             mostrarAlerta(Alert.AlertType.WARNING, "Validacion", E.getMessage());
@@ -112,7 +111,7 @@ public class SistemaCategoriaViewController {
                 try {
                     servicio.eliminarCategoria(categoriaSeleccionada.obtenerId());
                     cargarCategorias();
-                    limpiarFormulario();
+                    btnlimpiarOnAction();
                     mostrarAlerta(Alert.AlertType.INFORMATION, "Exito", "Categoria eliminada");
                 }catch (SQLException E){
                     mostrarAlerta(Alert.AlertType.ERROR, "No se pudo eliminar", E.getMessage());
@@ -121,7 +120,7 @@ public class SistemaCategoriaViewController {
         }
 
     @FXML
-    private void limpiarFormulario() {
+    private void btnlimpiarOnAction() {
         txtNombre.clear();
         txtDescripcion.clear();
         categoriaSeleccionada = null;

@@ -27,7 +27,7 @@ public class ProductoDigital extends Producto{
     }
 
     public void setFormatoArchivo(String formatoArchivo) {
-        if(formatoArchivo.isBlank()|| formatoArchivo ==null){
+        if(formatoArchivo == null || formatoArchivo.isBlank()){
             throw new IllegalArgumentException("Error, el formato del archivo del producto no puede ser nulo o vacio");
         }else{
             this.formatoArchivo = formatoArchivo;

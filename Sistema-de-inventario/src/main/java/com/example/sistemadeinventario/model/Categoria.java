@@ -1,5 +1,7 @@
 package com.example.sistemadeinventario.model;
 
+import java.util.Objects;
+
 public class Categoria implements Identificable {
     private int idCategoria;
     private String nombreCategoria;
@@ -16,9 +18,9 @@ public class Categoria implements Identificable {
     }
 
     public void setIdCategoria(int idCategoria) {
-        if(idCategoria <= 0){
+        if (idCategoria <= 0) {
             throw new IllegalArgumentException("Error, el id de la categoria no puede ser menor a cero o nulo");
-        }else {
+        } else {
             this.idCategoria = idCategoria;
         }
     }
@@ -28,9 +30,9 @@ public class Categoria implements Identificable {
     }
 
     public void setNombreCategoria(String nombreCategoria) {
-        if(nombreCategoria.isBlank() || nombreCategoria ==null){
+        if (nombreCategoria == null || nombreCategoria.isBlank()) {
             throw new IllegalArgumentException("Error, el nombre de la categoria no puede estar vacio ni ser nulo");
-        }else {
+        } else {
             this.nombreCategoria = nombreCategoria;
         }
     }
@@ -40,20 +42,33 @@ public class Categoria implements Identificable {
     }
 
     public void setDescripcion(String descripcion) {
-        if(descripcion.isBlank() || descripcion ==null) {
-            throw new IllegalArgumentException("Error, la descripcion de la categoria no puede estar vacio ni ser nula");
-        }else{
+        if (descripcion == null || descripcion.isBlank()) {
+            throw new IllegalArgumentException("Error, la descripcion de la categoria no puede estar vacia ni ser nula");
+        } else {
             this.descripcion = descripcion;
         }
     }
 
     @Override
     public String toString() {
-        return nombreCategoria ;
+        return nombreCategoria;
     }
 
     @Override
     public int obtenerId() {
         return idCategoria;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Categoria categoria = (Categoria) o;
+        return idCategoria == categoria.idCategoria;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(idCategoria);
     }
 }

@@ -5,7 +5,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConexionMySql {
-    private final static String URL = "jdbc:mysql://localhost:3307/inventario_db";
+    private final static String URL = "jdbc:mysql://localhost:3306/inventario_db";
+    //private final static String URL = "jdbc:mysql://localhost:3307/inventario_db";
     private final static String USER= "root";
     private final static String PASS= "";
 

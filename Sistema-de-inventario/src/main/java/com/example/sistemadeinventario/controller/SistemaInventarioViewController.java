@@ -17,7 +17,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Optional;
 
@@ -129,7 +128,7 @@ public class SistemaInventarioViewController {
             Producto nuevo = construirProductoDesdeFormulario(0);
             servicio.registrarProducto(nuevo);
             cargarProductos();
-            btnLimpiarOnAction();
+            btnLimpiarTablaOnAction();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Exito", "Producto registrado correctamente.");
         } catch (NumberFormatException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Dato invalido", "El precio y el stock deben ser numeros validos.");
@@ -151,7 +150,7 @@ public class SistemaInventarioViewController {
             Producto actualizado = construirProductoDesdeFormulario(productoSeleccionado.obtenerId());
             servicio.modificarProducto(actualizado);
             cargarProductos();
-            btnLimpiarOnAction();
+            btnLimpiarTablaOnAction();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Exito", "Producto actualizado correctamente.");
         } catch (NumberFormatException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Dato invalido", "El precio y el stock deben ser numeros validos.");
@@ -179,7 +178,7 @@ public class SistemaInventarioViewController {
             try {
                 servicio.eliminarProducto(productoSeleccionado.obtenerId());
                 cargarProductos();
-                btnLimpiarOnAction();
+                btnLimpiarTablaOnAction();
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Exito", "Producto eliminado.");
             } catch (SQLException e) {
                 mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo eliminar el producto.");
@@ -188,7 +187,7 @@ public class SistemaInventarioViewController {
     }
 
     @FXML
-    private void btnLimpiarOnAction() {
+    private void btnLimpiarTablaOnAction() {
         txtIdProducto.clear();
         txtNombreProducto.clear();
         txtPrecioProducto.clear();
@@ -216,22 +215,31 @@ public class SistemaInventarioViewController {
 
             cargarCategorias();
             cargarProductos();
-        } catch (IOException e) {
+        } catch (Exception e) {
+            e.printStackTrace();
             mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir la ventana de categorias.");
         }
     }
 
     private Producto construirProductoDesdeFormulario(int id) {
         String nombre = txtNombreProducto.getText();
-        double precio = Double.parseDouble(txtPrecioProducto.getText().trim());
-        int stock = Integer.parseInt(txtStockProducto.getText().trim());
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre del producto es obligatorio");
+        }
+        String precioTxt = txtPrecioProducto.getText();
+        String stockTxt = txtStockProducto.getText();
+        if (precioTxt == null || precioTxt.trim().isEmpty() || stockTxt == null || stockTxt.trim().isEmpty()) {
+            throw new NumberFormatException("Precio o stock vacio");
+        }
+        double precio = Double.parseDouble(precioTxt.trim());
+        int stock = Integer.parseInt(stockTxt.trim());
         String tipo = comboTipo.getValue();
         Categoria categoria = comboCategoria.getValue();
 
         if ("Fisico".equalsIgnoreCase(tipo)) {
-            return new ProductoFisico(categoria, id, nombre, precio, stock, 1.0, 1);
+            return new ProductoFisico(categoria, id, nombre.trim(), precio, stock, 1.0, 1);
         } else {
-            return new ProductoDigital(categoria, id, nombre, precio, stock, 1.0, "N/A");
+            return new ProductoDigital(categoria, id, nombre.trim(), precio, stock, 1.0, "N/A");
         }
     }
 

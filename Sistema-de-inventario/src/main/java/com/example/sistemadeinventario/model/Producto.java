@@ -44,7 +44,7 @@ public abstract class Producto implements Identificable{
     }
 
     public void setNombre(String nombre) {
-        if(nombre.isBlank()|| nombre == null){
+        if(nombre == null || nombre.isBlank()){
             throw new IllegalArgumentException("Error, el nombre no puede estar vacio");
         }else{
             this.nombre = nombre;
@@ -56,7 +56,7 @@ public abstract class Producto implements Identificable{
     }
 
     public void setPrecio(Double precio) {
-        if(precio <= 0|| precio==null){
+        if(precio == null || precio <= 0){
             throw new IllegalArgumentException("Error, el precio no puede ser menor o igual a cero");
         }else{
             this.precio = precio;
@@ -68,7 +68,7 @@ public abstract class Producto implements Identificable{
     }
 
     public void setStock(int stock) {
-        if(stock <=0){
+        if(stock < 0){
             throw new IllegalArgumentException("Error, el stock no puede ser menor a cero");
         }else{
             this.stock = stock;

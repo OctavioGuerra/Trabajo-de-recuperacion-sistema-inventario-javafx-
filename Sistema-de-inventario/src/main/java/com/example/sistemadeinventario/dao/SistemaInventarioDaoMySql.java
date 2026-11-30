@@ -50,21 +50,21 @@ public class SistemaInventarioDaoMySql implements SistemaInventarioDAO{
         try(Connection connection = ConexionMySql.getConexion();
         PreparedStatement preparedStatement = connection.prepareStatement(sql)){
             preparedStatement.setString(1, categoria.getNombreCategoria());
-            preparedStatement.setInt(2, categoria.getIdCategoria());
-            preparedStatement.setString(3, categoria.getDescripcion());
+            preparedStatement.setString(2, categoria.getDescripcion());
+            preparedStatement.setInt(3, categoria.getIdCategoria());
             preparedStatement.executeUpdate();
         }
     }
 
     @Override
     public void eliminarCategoria(int idCategoria) throws SQLException {
-        String sqlCheck = "SELECT COUNT(*) FORM producto WHERE id_categoria=?";
+        String sqlCheck = "SELECT COUNT(*) FROM producto WHERE id_categoria = ?";
         try(Connection connection = ConexionMySql.getConexion();
         PreparedStatement preparedStatementCheck = connection.prepareStatement(sqlCheck)){
             preparedStatementCheck.setInt(1, idCategoria);
             try(ResultSet resultSet = preparedStatementCheck.executeQuery()){
                 if(resultSet.next() && resultSet.getInt(1) > 0){
-                    throw new SQLException("No se puede eliminar la categoria porque no hay productos asociados");
+                    throw new SQLException("No se puede eliminar la categoria porque tiene productos asociados.");
                 }
             }
         }
@@ -80,8 +80,8 @@ public class SistemaInventarioDaoMySql implements SistemaInventarioDAO{
     @Override
     public List<Producto> listarProducto() throws SQLException {
         List<Producto> lista = new ArrayList<>();
-        String sql = "SELECT p.id_producto, p.nombre, p.precio, p.stock, p.tipo," +//esta es para seleccionar el producto
-                    "c.id_categoria, c.nombre AS nombre_categoria, c.descripcion" +//esta es para seleccionar la caracteristica
+        String sql = "SELECT p.id_producto, p.nombre, p.precio, p.stock, p.tipo, " +//esta es para seleccionar el producto
+                    "c.id_categoria, c.nombre AS nombre_categoria, c.descripcion " +//esta es para seleccionar la caracteristica
                     "FROM producto p INNER JOIN categoria c ON p.id_categoria = c.id_categoria";//DESDE producto (p) SE UNIRA A categoria (c)
         try(Connection connection = ConexionMySql.getConexion();
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
@@ -95,7 +95,7 @@ public class SistemaInventarioDaoMySql implements SistemaInventarioDAO{
 
                 Producto producto;
                 String tipo = resultSet.getString("tipo");
-                if (tipo != null && tipo.equalsIgnoreCase("fisico")) {
+                if (tipo != null && tipo.equalsIgnoreCase("Fisico")) {
                     producto = new ProductoFisico(
                             categoria,
                             resultSet.getInt("id_producto"),
