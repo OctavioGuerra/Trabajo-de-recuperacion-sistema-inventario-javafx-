@@ -41,6 +41,10 @@ public class SistemaInventarioViewController {
     @FXML
     private TableColumn<Producto, String> colCategoria;
 
+    /* === INICIO VALOR TOTAL
+    @FXML
+    private TableColumn<Producto, String> colValorTotal;
+    FIN VALOR TOTAL === */
 
     /* === INICIO EXTRAS FISICO/DIGITAL
     @FXML private TableColumn<Producto, String> colPeso;
@@ -99,6 +103,10 @@ public class SistemaInventarioViewController {
         colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
         colTipo.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().obtenerTipo()));
         colCategoria.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getCategoria().getNombreCategoria()));
+
+        /* === INICIO VALOR TOTAL
+        colValorTotal.setCellValueFactory(cellData -> new SimpleStringProperty(String.valueOf(cellData.getValue().calcularValorInventario())));
+        FIN VALOR TOTAL === */
 
         /* === INICIO EXTRAS FISICO/DIGITAL
         colPeso.setCellValueFactory(cellData -> {
